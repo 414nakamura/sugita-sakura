@@ -561,8 +561,55 @@
       <a href="tel:045-353-8852" class="mobile-menu__tel"><i class="fas fa-phone-alt"></i> 045-353-8852</a>
     </nav>
   </div>
-  <main>
-    <section id="hero" style="width:100%;background:#fff;overflow:hidden;padding-top:var(--header-height);">
+  <main style="padding-top:var(--header-height);">
+    <!-- お知らせバー -->
+    <div id="notice-bar" style="display:none;background:#fdf0f4;border-bottom:2px solid #f5c6d4;padding:.5rem 1rem;">
+      <div style="max-width:900px;margin:0 auto;display:flex;align-items:flex-start;gap:.75rem;">
+        <span style="background:#e85b81;color:#fff;font-size:.75rem;font-weight:700;padding:.15rem .55rem;border-radius:3px;white-space:nowrap;margin-top:.15rem;">お知らせ</span>
+        <div id="notice-list" style="flex:1;min-width:0;"></div>
+      </div>
+    </div>
+    <script>
+    var SHEET_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTyHX4EhyrJzZM5hSCLjeuMuCMgQdxOmswfPHmc-UngXgVk2faZME_r2iNxymfor_WXBwz30Tkl7rfh/pub?gid=0&single=true&output=csv';
+    // RFC 4180 対応CSVパーサー（セル内改行・ダブルクォート対応）
+    function parseCSV(t){
+      var rows=[],row=[],f='',q=false;
+      for(var i=0;i<t.length;i++){
+        var c=t[i];
+        if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++;}else q=false;}else f+=c;}
+        else{if(c==='"')q=true;else if(c===','){row.push(f);f='';}
+          else if(c==='\n'){row.push(f);rows.push(row);row=[];f='';}
+          else if(c!=='\r')f+=c;}
+      }
+      if(f||row.length){row.push(f);rows.push(row);}
+      return rows;
+    }
+    // [red]...[ /red] タグをテキストに変換（TOPバー用：タグ除去して1行化）
+    function stripMarkup(s){return s.replace(/\[red\]([\s\S]*?)\[\/red\]/g,'$1').replace(/\n/g,' ');}
+    fetch(SHEET_CSV)
+      .then(r => r.text())
+      .then(csv => {
+        var rows = parseCSV(csv).slice(1);
+        if (!rows.length) return;
+        var bar = document.getElementById('notice-bar');
+        var list = document.getElementById('notice-list');
+        rows.slice(0, 3).forEach(function(cols) {
+          var date = (cols[0]||'').trim();
+          var text = (cols[1]||'').trim();
+          if (!text) return;
+          var d = document.createElement('div');
+          d.style.cssText = 'margin:.1rem 0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;';
+          d.innerHTML = '<a href="/notices/" style="color:#7a3050;text-decoration:none;font-size:.88rem;display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;">'
+            + '<i class="fas fa-bell" style="color:#e85b81;margin-right:.4em;font-size:.8em;"></i>'
+            + (date ? '<span style="color:#a05070;margin-right:.5em;">'+date+'</span><span style="color:#d9a0b5;margin-right:.5em;">┃</span>' : '')
+            + stripMarkup(text) + '</a>';
+          list.appendChild(d);
+        });
+        if (list.children.length) bar.style.display = 'block';
+      })
+      .catch(function(){});
+    </script>
+    <section id="hero" style="width:100%;background:#fff;overflow:hidden;margin-top:0;">
       <!-- メイン画像：中央寄せ全幅表示 -->
       <div style="width:100%;max-width:1400px;margin:0 auto;line-height:0;text-align:center;">
         <picture style="display:block;width:100%;aspect-ratio:1535/1024;">
@@ -683,12 +730,12 @@
       <div class="container">
         <div class="section__header" data-animate=""><span class="section__label">Gallery</span><h2 class="section__title">設備</h2><div class="section__divider"></div><p class="section__subtitle">最新の設備と清潔な院内環境で、安心して施術をお受けいただけます</p></div>
         <div class="gallery__grid" data-animate="">
-          <div class="gallery__item gallery__item--wide"><img src="images/gallery-aquatizer.jpg" alt="ウォーターベッド型マッサージ器" loading="lazy"><div class="gallery__caption">ウォーターベッド型マッサージ器</div></div>
           <div class="gallery__item"><img src="images/gallery-shoulder.jpg" alt="肩の施術・カウンセリング" loading="lazy"><div class="gallery__caption">丁寧なカウンセリング</div></div>
           <div class="gallery__item"><img src="images/gallery-chair.jpg" alt="腰椎牽引療法（牽引器）" loading="lazy"><div class="gallery__caption">腰椎牽引療法</div></div>
           <div class="gallery__item"><img src="images/gallery-massage.jpg" alt="手技によるマッサージ施術" loading="lazy"><div class="gallery__caption">手技療法（マッサージ）</div></div>
-          <div class="gallery__item gallery__item--wide"><img src="images/gallery-beds.jpg" alt="施術ベッド" loading="lazy"><div class="gallery__caption">施術ベッド・アクアタイザー完備</div></div>
           <div class="gallery__item"><img src="images/gallery-electro.jpg" alt="電気治療器" loading="lazy"><div class="gallery__caption">電気治療器</div></div>
+          <div class="gallery__item gallery__item--wide"><img src="images/gallery-aquatizer.jpg" alt="ウォーターベッド型マッサージ器" loading="lazy"><div class="gallery__caption">ウォーターベッド型マッサージ器</div></div>
+          <div class="gallery__item gallery__item--wide"><img src="images/gallery-beds.jpg" alt="施術ベッド" loading="lazy"><div class="gallery__caption">施術ベッド・アクアタイザー完備</div></div>
           <div class="gallery__item"><img src="images/gallery-rehab.jpg" alt="リハビリ" loading="lazy"><div class="gallery__caption">リハビリ・運動療法</div></div>
           <div class="gallery__item"><img src="images/gallery-treatment.jpg" alt="院内の施術スペース" loading="lazy"><div class="gallery__caption">院内の施術スペース</div></div>
           <div class="gallery__item"><img src="images/gallery-equipment.jpg" alt="最新の物理療法機器" loading="lazy"><div class="gallery__caption">最新の物理療法機器</div></div>
@@ -741,6 +788,73 @@
         </div>
       </div>
     </section>
+    <!-- ===== 診療時間 ===== -->
+    <section class="section section--gray" id="info-hours">
+      <div class="container">
+        <div class="section__header" data-animate="">
+          <span class="section__label">Hours</span>
+          <h2 class="section__title">診療時間</h2>
+          <div class="section__divider"></div>
+        </div>
+        <div data-animate="">
+          <div class="hours__table-wrapper">
+            <table class="hours__table" aria-label="診療時間表">
+              <thead><tr><th>診療時間</th><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th>土</th><th>日</th></tr></thead>
+              <tbody>
+                <tr><td class="hours__label">9:00〜12:30</td><td><span class="hours__ok">●</span></td><td><span class="hours__ok">●</span></td><td><span class="hours__ok">●</span></td><td><span class="hours__ok">●</span></td><td><span class="hours__ok">●</span></td><td><span class="hours__ok">●</span></td><td><span class="hours__closed">✕</span></td></tr>
+                <tr><td class="hours__label">15:00〜20:00</td><td><span class="hours__ok">●</span></td><td><span class="hours__ok">●</span></td><td><span class="hours__special">▲</span></td><td><span class="hours__ok">●</span></td><td><span class="hours__ok">●</span></td><td><span class="hours__special">▲</span></td><td><span class="hours__closed">✕</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="hours__notes" style="margin-top:1rem;">
+            <p><span class="hours__special">▲</span> 水曜日・土曜日の午後は予約制＋通常診療14:00〜18:00となります</p>
+            <p><i class="fas fa-info-circle"></i> 休診日：日曜</p>
+            <p><i class="fas fa-exclamation-circle" style="color:#e85b81;"></i> ※ 祝日は休診または午前診療となります。お電話にてお問い合わせください。</p>
+            <p><i class="fas fa-exclamation-triangle"></i> 受付終了は診療終了の30分前となります</p>
+          </div>
+          <div style="text-align:center;margin-top:1.5rem;">
+            <a href="/hours/" class="btn btn--primary">診療時間の詳細を見る <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== アクセス ===== -->
+    <section class="section" id="info-access">
+      <div class="container">
+        <div class="section__header" data-animate="">
+          <span class="section__label">Access</span>
+          <h2 class="section__title">アクセス</h2>
+          <div class="section__divider"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start;" class="access-grid" data-animate="">
+          <div>
+            <iframe
+              title="杉田さくら柔整治療院 地図"
+              src="https://maps.google.com/maps?q=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E7%A3%AF%E5%AD%90%E5%8C%BA%E6%9D%89%E7%94%B11-14-15+%E3%82%A8%E3%83%9E%E3%83%8D%E3%83%BC%E3%83%88%E5%92%8C%E5%85%89&z=17&output=embed&hl=ja"
+              width="100%" height="320" style="border:0;border-radius:1rem;display:block;" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+          <div>
+            <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:1.1rem;font-size:.97rem;">
+              <li style="display:flex;gap:.8rem;align-items:flex-start;"><i class="fas fa-map-marker-alt" style="color:#e85b81;margin-top:.2rem;width:1.2em;text-align:center;"></i><span>〒235-0033<br>神奈川県横浜市磯子区杉田1-14-15<br>エマネート和光1F</span></li>
+              <li style="display:flex;gap:.8rem;align-items:center;"><i class="fas fa-phone-alt" style="color:#e85b81;width:1.2em;text-align:center;"></i><a href="tel:045-353-8852" style="color:inherit;font-weight:600;">045-353-8852</a></li>
+              <li style="display:flex;gap:.8rem;align-items:flex-start;"><i class="fas fa-train" style="color:#e85b81;margin-top:.2rem;width:1.2em;text-align:center;"></i><span>京急本線「杉田駅」より徒歩1分<br>JR根岸線「新杉田駅」より徒歩7分</span></li>
+              <li style="display:flex;gap:.8rem;align-items:flex-start;"><i class="fas fa-parking" style="color:#e85b81;margin-top:.2rem;width:1.2em;text-align:center;"></i><span>近隣にコインパーキングあり</span></li>
+            </ul>
+            <div style="margin-top:1.5rem;">
+              <a href="/access/" class="btn btn--primary">アクセス詳細・地図を見る <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <style>
+      @media (max-width:768px) {
+        .access-grid { grid-template-columns:1fr !important; }
+      }
+    </style>
+
     <section class="cta" aria-label="お問い合わせ">
       <div class="container">
         <div class="cta__content" data-animate="">

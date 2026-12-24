@@ -2,6 +2,26 @@
    さくらメディカル整骨院 杉田院 - Main JavaScript
    =================================================== */
 
+// Microsoft Clarity（HTML側で読み込み済みのページでは二重に読み込まない）
+if (!window.clarity) {
+  (function(c, l, a, r, i, t, y) {
+    c[a] = c[a] || function() { (c[a].q = c[a].q || []).push(arguments); };
+    t = l.createElement(r);
+    t.async = 1;
+    t.src = 'https://www.clarity.ms/tag/' + i;
+    y = l.getElementsByTagName(r)[0];
+    y.parentNode.insertBefore(t, y);
+  })(window, document, 'clarity', 'script', 'w8rn6ibpei');
+}
+
+// 電話番号タップの計測（GA4: tel_click）。全ページの tel: リンクが対象
+document.addEventListener('click', (e) => {
+  const link = e.target.closest && e.target.closest('a[href^="tel:"]');
+  if (link && typeof window.gtag === 'function') {
+    window.gtag('event', 'tel_click', { event_category: 'contact', event_label: 'phone' });
+  }
+});
+
 document.addEventListener('DOMContentLoaded', () => {
   'use strict';
 
