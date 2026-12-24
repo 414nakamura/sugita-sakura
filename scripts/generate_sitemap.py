@@ -31,6 +31,7 @@ TREATMENT_PATHS = {
     "/rehabilitation/",
     "/manual-therapy/",
     "/electrotherapy/",
+    "/ems-training/",
     "/lumbar-traction/",
     "/aquatizer/",
 }
@@ -122,6 +123,7 @@ def sort_key(url: str) -> tuple[int, str]:
         "/rehabilitation/",
         "/manual-therapy/",
         "/electrotherapy/",
+        "/ems-training/",
         "/lumbar-traction/",
         "/aquatizer/",
         "/about/",

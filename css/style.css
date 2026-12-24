@@ -3380,3 +3380,15 @@ ul, ol {
   .quick-info dd { font-size: .82rem; line-height: 1.5; }
   .quick-info dd small { font-size: .7rem; }
 }
+
+/* ===== EMS体幹トレーニング ===== */
+.ems-link { color: #b83b5e; text-decoration: underline; }
+.ems-compare { table-layout: fixed; width: 100%; margin-bottom: 12px; }
+.ems-compare tr > :first-child { width: 24%; }
+.price-table.ems-compare td, .price-table.ems-compare th { font-size: .92rem; line-height: 1.5; white-space: normal; }
+.ems-device { max-width: 520px; }
+.ems-ng { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 20px; margin: 12px 0; padding: 14px 18px 14px 34px; border-radius: 10px; background: #fff6f0; list-style: disc; font-size: .92rem; line-height: 1.6; }
+@media (max-width: 767px) {
+  .price-table.ems-compare td, .price-table.ems-compare th { font-size: .78rem; padding-left: 7px !important; padding-right: 7px !important; }
+  .ems-ng { grid-template-columns: 1fr; gap: 2px; padding: 10px 12px 10px 28px; font-size: .84rem; }
+}

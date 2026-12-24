@@ -62,6 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ['リハビリ・後療法', '/rehabilitation/'],
     ['手技療法', '/manual-therapy/'],
     ['電気治療器', '/electrotherapy/'],
+    ['EMS体幹トレーニング', '/ems-training/'],
     ['腰椎牽引療法', '/lumbar-traction/'],
     ['アクアタイザー', '/aquatizer/']
   ];
