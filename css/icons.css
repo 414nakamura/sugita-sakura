@@ -1,0 +1,56 @@
+/* Font Awesome Free (icons: CC BY 4.0, fonts: SIL OFL 1.1) https://fontawesome.com/license/free
+   使用中のアイコンだけを抜き出した軽量版。新しいアイコンを使うときは再生成が必要。 */
+@font-face{font-family:"Font Awesome 6 Free";font-style:normal;font-weight:900;font-display:block;src:url("/fonts/icons.woff2") format("woff2")}
+.fas{-moz-osx-font-smoothing:grayscale;-webkit-font-smoothing:antialiased;display:var(--fa-display,inline-block);font-family:"Font Awesome 6 Free";font-style:normal;font-variant:normal;font-weight:900;line-height:1;text-rendering:auto}
+.fa-arrow-right::before{content:"\f061"}
+.fa-band-aid::before{content:"\f462"}
+.fa-bell::before{content:"\f0f3"}
+.fa-bolt::before{content:"\f0e7"}
+.fa-bone::before{content:"\f5d7"}
+.fa-building::before{content:"\f1ad"}
+.fa-car-crash::before{content:"\f5e1"}
+.fa-certificate::before{content:"\f0a3"}
+.fa-check-circle::before{content:"\f058"}
+.fa-chevron-down::before{content:"\f078"}
+.fa-chevron-left::before{content:"\f053"}
+.fa-chevron-right::before{content:"\f054"}
+.fa-chevron-up::before{content:"\f077"}
+.fa-child-reaching::before{content:"\e59d"}
+.fa-clinic-medical::before{content:"\f7f2"}
+.fa-clock::before{content:"\f017"}
+.fa-exclamation-circle::before{content:"\f06a"}
+.fa-exclamation-triangle::before{content:"\f071"}
+.fa-file-invoice-dollar::before{content:"\f571"}
+.fa-file-medical::before{content:"\f477"}
+.fa-hand::before{content:"\f256"}
+.fa-hand-holding-heart::before{content:"\f4be"}
+.fa-hand-holding-medical::before{content:"\e05c"}
+.fa-hand-holding-usd::before{content:"\f4c0"}
+.fa-hand-point-up::before{content:"\f0a6"}
+.fa-hands::before{content:"\f2a7"}
+.fa-handshake::before{content:"\f2b5"}
+.fa-head-side-virus::before{content:"\e064"}
+.fa-heart::before{content:"\f004"}
+.fa-home::before{content:"\f015"}
+.fa-hospital::before{content:"\f0f8"}
+.fa-info-circle::before{content:"\f05a"}
+.fa-list::before{content:"\f03a"}
+.fa-map-marked-alt::before{content:"\f5a0"}
+.fa-map-marker-alt::before{content:"\f3c5"}
+.fa-notes-medical::before{content:"\f481"}
+.fa-parking::before{content:"\f540"}
+.fa-pen-nib::before{content:"\f5ad"}
+.fa-person::before{content:"\f183"}
+.fa-phone-alt::before{content:"\f879"}
+.fa-question-circle::before{content:"\f059"}
+.fa-running::before{content:"\f70c"}
+.fa-search::before{content:"\f002"}
+.fa-shoe-prints::before{content:"\f54b"}
+.fa-star::before{content:"\f005"}
+.fa-times::before{content:"\f00d"}
+.fa-train::before{content:"\f238"}
+.fa-user::before{content:"\f007"}
+.fa-user-injured::before{content:"\f728"}
+.fa-user-md::before{content:"\f0f0"}
+.fa-walking::before{content:"\f554"}
+.fa-yen-sign::before{content:"\f157"}
