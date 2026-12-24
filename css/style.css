@@ -3011,3 +3011,13 @@ ul, ol {
   #hero .hero-symptom-nav a { padding: 0 16px 0 9px; font-size: clamp(11px, 3.4vw, 14px); }
   #hero .hero-symptom-nav a::after { right: 7px; }
 }
+/* 幅の狭いスマホでの横はみ出し防止 */
+@media (max-width: 374px) {
+  .features .features__grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 6px !important; }
+  .features a.features__item { gap: 5px; padding: 7px 13px 7px 5px; }
+  .features .features__icon { width: 24px !important; height: 24px !important; font-size: 12px !important; border-radius: 6px; }
+  .features .features__title { font-size: 10.5px !important; }
+  .features a.features__item .features__title::after { right: 5px; font-size: 9px; }
+  .director-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .director-grid .btn, .top-faq__links .btn { white-space: normal; max-width: 100%; padding-left: 14px; padding-right: 14px; font-size: 13px; }
+}
