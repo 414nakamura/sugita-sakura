@@ -3266,7 +3266,6 @@ ul, ol {
 .price-list li + li { border-top: 1px solid #f7dfe6; }
 .price-list b { font-size: 18px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .price-foot { margin-top: 12px; font-size: 13px; color: #6b5a60; }
-.price-todo { display: inline-block; padding: 1px 8px; border-radius: 5px; background: #ffe58a; color: #5b4300; font-size: 12px; font-weight: 700; }
 @media (max-width: 768px) {
   main .price > h2 { margin: 24px 0 6px; padding-bottom: 5px; font-size: 1.1rem; scroll-margin-top: 84px; }
   main .price-lead { font-size: .88rem; line-height: 1.65; }
