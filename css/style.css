@@ -3309,22 +3309,23 @@ ul, ol {
   main .section .device--product img { object-fit: contain !important; }
   main .device figcaption { padding: 9px 12px; font-size: 13px; }
 }
-/* ===== TOPメイン画像：幅の広いPCで左右の余白をなくす =====
-   写真は右端まで、左側は写真のぼかしと同じ色で端まで続ける（看板・院名は切らない） */
+/* ===== TOPメイン画像：幅の広いPCでは写真を画面いっぱいに広げる =====
+   どの幅でも「左に文字・右に看板と入口」の配置を保つため、位置と文字の大きさは画面幅に合わせて変える */
 @media (min-width: 1401px) {
-  .fv { --fv-h: min(calc(598px + (100vw - 1400px) * .12), 690px); max-width: none; background: #fffaf8; }
-  .fv::after { display: none; }
-  .fv__photo { position: relative; width: min(100%, calc(var(--fv-h) * 1715 / 730)); height: var(--fv-h); margin-left: auto; }
-  .fv__photo img { width: 100%; height: 100%; aspect-ratio: auto; }
-  .fv__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #fffaf8 0%, rgba(255,250,248,.96) 14%, rgba(255,250,248,.8) 26%, rgba(255,250,248,.4) 38%, rgba(255,250,248,0) 48%); }
-  .fv__copy { left: calc((100vw - 1400px) / 2 + 56px); }
-  .fv__catch { font-size: 36px; }
-  .fv__points { gap: 12px; margin: 23px 0; }
-  .fv__points li { width: 132px; height: 132px; box-shadow: 0 4px 17px rgba(74,52,40,.14); font-size: 14.5px; }
-  .fv__points i { font-size: 32px; margin-bottom: 7px; }
-  .fv__lead { font-size: 19.5px; }
+  .fv { max-width: none; background: #fffaf8; }
+  .fv::after { background: linear-gradient(90deg, rgba(255,250,248,.97) 0%, rgba(255,250,248,.93) 22%, rgba(255,250,248,.6) 34%, rgba(255,250,248,0) 47%); }
+  .fv__photo { width: 100%; height: max(598px, 36vw); }
+  .fv__photo img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: center top; }
+  .fv__copy { left: 5vw; }
+  .fv__catch { font-size: max(36px, 1.95vw); }
+  .fv__points { gap: max(12px, .6vw); margin: max(23px, 1.2vw) 0; }
+  .fv__points li { width: max(132px, 6.7vw); height: max(132px, 6.7vw); box-shadow: 0 4px 17px rgba(74,52,40,.14); font-size: max(14.5px, .74vw); }
+  .fv__points i { font-size: max(32px, 1.6vw); margin-bottom: 7px; }
+  .fv__lead { font-size: max(19.5px, 1vw); }
   .fv-menu { max-width: none; padding-left: calc((100vw - 1400px) / 2 + 12px); padding-right: calc((100vw - 1400px) / 2 + 12px); }
 }
+/* 特に広い画面では縦に長くなりすぎないよう、壁の院名の手前で切る（院名は看板に出る） */
+@media (min-width: 2000px) { .fv__photo { height: min(29.2vw, 1000px); } }
 @media (max-width: 374px) { #about .director__message .btn { font-size: 12px; padding: 9px 10px; gap: 5px; white-space: nowrap; } }
 
 /* ===== LINE公式アカウント（追従ボタン・バナー） ===== */
