@@ -2962,3 +2962,12 @@ ul, ol {
   #hero .fv-btn, #hero .fv-btn__sub { display: block; text-align: center; }
   #hero .fv-btn__sp { display: none; }
 }
+/* スマホ：ピンクの特徴欄をコンパクトに（アイコンと文字を横並び） */
+@media (max-width: 767px) {
+  .features { padding: 14px 0; }
+  .features .container { padding-left: 14px; padding-right: 14px; }
+  .features .features__grid { gap: 10px 8px; }
+  .features .features__item { display: flex; align-items: center; gap: 8px; text-align: left; }
+  .features .features__icon { flex: none; width: 34px !important; height: 34px !important; margin: 0; font-size: 15px !important; border-radius: 8px; }
+  .features .features__title { margin: 0; font-size: clamp(12px, 3.6vw, 15px) !important; line-height: 1.35; white-space: nowrap; }
+}
