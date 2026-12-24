@@ -2997,3 +2997,17 @@ ul, ol {
   .features .features__title { font-size: clamp(11px, 3.35vw, 15px) !important; }
   .features a.features__item .features__title::after { position: absolute; right: 7px; top: 50%; transform: translateY(-50%); margin: 0; font-size: 10px; }
 }
+
+/* よくある症状：見出しを上に、ボタンは矢印付きで均等に並べる */
+#hero .hero-symptom-nav { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; max-width: 760px; margin: 18px auto 6px; }
+#hero .hero-symptom-nav__label { grid-column: 1 / -1; justify-content: center; gap: 10px; min-height: 0; margin-bottom: 2px; color: #4a3428; font-size: 14px; }
+#hero .hero-symptom-nav__label::before, #hero .hero-symptom-nav__label::after { content: ""; width: 26px; height: 1px; background: #e9a9bb; }
+#hero .hero-symptom-nav a { position: relative; justify-content: flex-start; min-height: 42px; padding: 0 20px 0 12px; border: 1px solid #f3bccb; border-radius: 10px; background: #fff; box-shadow: 0 2px 6px rgba(200,70,105,.16); font-size: 13px; white-space: nowrap; }
+#hero .hero-symptom-nav a::after { content: "\f054"; font-family: "Font Awesome 6 Free"; font-weight: 900; position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font-size: 10px; color: #e85b81; }
+#hero .hero-symptom-nav a:hover { background: #fff5f8; }
+#hero .hero-symptom-nav a:active { transform: translateY(1px); box-shadow: 0 1px 2px rgba(200,70,105,.2); }
+@media (max-width: 767px) {
+  #hero .hero-symptom-nav { grid-template-columns: repeat(3, 1fr); gap: 7px; margin: 14px -14px 4px; }
+  #hero .hero-symptom-nav a { padding: 0 16px 0 9px; font-size: clamp(11px, 3.4vw, 14px); }
+  #hero .hero-symptom-nav a::after { right: 7px; }
+}
