@@ -3353,3 +3353,11 @@ ul, ol {
   .line-banner__btn { padding: 8px 11px; font-size: .78rem; }
 }
 @media print { .line-float { display: none !important; } }
+@media (max-width: 359px) {
+  .line-banner { gap: 8px; padding: 10px; }
+  .line-banner__icon { font-size: 22px; }
+  .line-banner__text { white-space: nowrap; }
+  .line-banner__text strong { font-size: .8rem; }
+  .line-banner__text span { font-size: .68rem; }
+  .line-banner__btn { padding: 7px 8px; font-size: .7rem; }
+}
