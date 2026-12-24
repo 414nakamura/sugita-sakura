@@ -11,7 +11,6 @@
   <meta name="theme-color" content="#e85b81">
   <link rel="apple-touch-icon" href="/images/logo.png">
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
-  <link rel="preload" as="image" href="/images/top-main-768.webp" imagesrcset="/images/top-main-768.webp 768w, /images/top-main.webp 1535w" imagesizes="100vw" type="image/webp" fetchpriority="high">
   <link rel="canonical" href="https://sugita-sakuraclinic.com/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
@@ -29,7 +28,7 @@
   <link rel="icon" href="/images/logo.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="css/style.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-PHF5R7GY8F"></script>
@@ -579,14 +578,29 @@
       .catch(function(){});
     </script>
     <section id="hero" style="width:100%;background:#fff;overflow:hidden;margin-top:0;">
-      <!-- メイン画像：中央寄せ全幅表示 -->
-      <div style="width:100%;max-width:1400px;margin:0 auto;line-height:0;text-align:center;">
-        <picture style="display:block;width:100%;aspect-ratio:1535/1024;">
-          <source srcset="/images/top-main-768.webp" media="(max-width: 767px)" type="image/webp">
-          <source srcset="/images/top-main.webp" type="image/webp">
-          <img src="images/top-main.png" alt="杉田さくら柔整治療院 外観" width="1535" height="1024" fetchpriority="high" decoding="async" style="width:100%;height:auto;display:block;">
+      <!-- メイン画像：写真（文字なし）＋重ねるテキスト。文言はこのHTMLを書き換えるだけで変更できます -->
+      <div class="fv">
+        <picture class="fv__photo">
+          <source srcset="/images/hero-exterior-sp.webp" media="(max-width: 767px)" type="image/webp" width="900" height="614">
+          <source srcset="/images/hero-exterior-1100.webp 1100w, /images/hero-exterior.webp 1715w" sizes="(max-width: 1400px) 100vw, 1400px" type="image/webp">
+          <img src="/images/hero-exterior.jpg" alt="杉田さくら柔整治療院の外観と入口" width="1715" height="917" fetchpriority="high" decoding="async">
         </picture>
+        <div class="fv__copy">
+          <p class="fv__catch"><span>地域の皆さまの</span><strong><em>健康</em>と<em>笑顔</em>を</strong><span>支える治療院です</span></p>
+          <ul class="fv__points">
+            <li><i class="fas fa-hand-holding-heart"></i>身体の痛みや<br>不調の改善</li>
+            <li><i class="fas fa-child-reaching"></i>再発しにくい<br>身体づくり</li>
+            <li><i class="fas fa-handshake"></i>丁寧な説明と<br>サポート</li>
+          </ul>
+          <p class="fv__lead">一人ひとりに寄り添い、<br>その先の「やりたい」を支えます。</p>
+        </div>
       </div>
+      <nav class="fv-menu" aria-label="主な施術">
+        <a href="/accident/"><i class="fas fa-car-crash"></i>交通事故治療</a>
+        <a href="/sports-injury/"><i class="fas fa-running"></i>スポーツ障害</a>
+        <a href="/pelvic-correction/"><i class="fas fa-bone"></i>骨盤矯正</a>
+        <a href="/rehabilitation/"><i class="fas fa-walking"></i>リハビリ・後療法</a>
+      </nav>
       <!-- ファーストビューCTA -->
       <div style="background:#fff;padding:1.5rem 1.5rem 1rem;text-align:center;max-width:800px;margin:0 auto;">
         <h1 style="font-size:1.35rem;font-weight:700;color:#3a2d32;margin:0 0 0.5rem;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;">横浜市磯子区 杉田の整骨院・鍼灸院<br><span style="color:#e85b81;">交通事故治療・むちうち・肩こり・腰痛</span></h1>

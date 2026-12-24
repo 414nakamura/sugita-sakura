@@ -2920,3 +2920,33 @@ ul, ol {
   letter-spacing: .08em;
 }
 @media(max-width:768px) { .header__nav-item--dropdown { display: none; } }
+
+/* ===== TOP ファーストビュー（写真＋テキスト） ===== */
+.fv { position: relative; max-width: 1400px; margin: 0 auto; overflow: hidden; container-type: inline-size; }
+.fv__photo, .fv__photo img { display: block; width: 100%; height: auto; }
+.fv::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255,250,248,.97) 0%, rgba(255,250,248,.93) 24%, rgba(255,250,248,.55) 37%, rgba(255,250,248,0) 48%); }
+.fv__copy { position: absolute; z-index: 1; left: 4cqw; top: 50%; transform: translateY(-50%); color: #4a3428; }
+.fv__catch { margin: 0; font-family: "Noto Serif JP", "Hiragino Mincho ProN", serif; font-weight: 700; font-size: 2.5cqw; line-height: 1.5; letter-spacing: .06em; }
+.fv__catch span, .fv__catch strong { display: block; white-space: nowrap; }
+.fv__catch strong { font-size: 1.25em; line-height: 1.45; }
+.fv__catch em { font-style: normal; font-size: 1.45em; color: #dc4a73; }
+.fv__points { display: flex; gap: .7cqw; list-style: none; margin: 2.2cqw 0; padding: 0; }
+.fv__points li { width: 9.3cqw; height: 9.3cqw; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 50%; background: #fff; box-shadow: 0 .3cqw 1.2cqw rgba(74,52,40,.14); font-size: max(10px, 1.02cqw); font-weight: 700; line-height: 1.45; text-align: center; white-space: nowrap; }
+.fv__points i { font-size: 2.3cqw; color: #e85b81; margin-bottom: .5cqw; }
+.fv__lead { margin: 0; font-size: max(14px, 1.4cqw); font-weight: 700; line-height: 1.8; }
+.fv-menu { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 1400px; margin: 0 auto; background: #fdf0f4; }
+.fv-menu a { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 64px; color: #4a3428; font-weight: 700; font-size: 15px; text-decoration: none; }
+.fv-menu a + a { border-left: 1px dashed #efb9ca; }
+.fv-menu a:hover { background: #fbdfe7; }
+.fv-menu i { font-size: 1.5em; color: #e85b81; }
+@media (max-width: 767px) {
+  .fv::after { display: none; }
+  .fv__copy { position: static; transform: none; padding: 14px 16px 16px; text-align: center; background: linear-gradient(180deg, #fff, #fdf5f7); }
+  .fv__catch { font-size: clamp(18px, 5.4cqw, 30px); }
+  .fv__points { justify-content: center; gap: 10px; margin: 10px 0; }
+  .fv__points li { width: clamp(86px, 25cqw, 140px); height: clamp(86px, 25cqw, 140px); font-size: clamp(11px, 2.9cqw, 15px); }
+  .fv__points i { font-size: 21px; margin-bottom: 4px; }
+  .fv__lead { font-size: 15px; }
+  .fv-menu a { flex-direction: column; gap: 5px; min-height: 64px; font-size: clamp(10px, 2.9vw, 14px); padding: 4px 2px; text-align: center; line-height: 1.35; }
+}
+@media (max-width: 374px) { .hero-cta-tel { font-size: 14px; padding-left: 10px; padding-right: 10px; } }
