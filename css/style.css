@@ -3309,6 +3309,3 @@ ul, ol {
   main .section .device--product img { object-fit: contain !important; }
   main .device figcaption { padding: 9px 12px; font-size: 13px; }
 }
-/* ウォーターベッド：PCは横長1段、スマホは1マス */
-@media (min-width: 769px) { .gallery__item--beds { grid-column: 1 / -1; aspect-ratio: 4 / 1; } .gallery__item--beds img { object-position: center 62%; } }
-@media (max-width: 768px) { main .gallery__item--beds { grid-column: span 1 !important; } }
