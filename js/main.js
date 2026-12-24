@@ -49,7 +49,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const methodLinks = [
     ['外傷のケア', '/trauma-care/'],
     ['交通事故治療', '/accident/'],
-    ['鍼灸施術', '/acupuncture/'],
     ['骨盤矯正', '/pelvic-correction/'],
     ['スポーツ障害', '/sports-injury/'],
     ['リハビリ・後療法', '/rehabilitation/'],
@@ -769,6 +768,6 @@ document.addEventListener('DOMContentLoaded', () => {
   // ===================================================
   // CONSOLE LOG (Dev)
   // ===================================================
-  console.log('%c🌸 杉田さくら鍼灸治療院', 'color: #e85b81; font-size: 16px; font-weight: bold;');
+  console.log('%c🌸 杉田さくら柔整治療院', 'color: #e85b81; font-size: 16px; font-weight: bold;');
   console.log('%cWebsite loaded successfully.', 'color: #7a6b70;');
 });

@@ -226,7 +226,7 @@ const SITE = {
   author: '谷内直人',
   publishYear: '2026',
   pages: {
-    top:      { title: '杉田さくら柔整治療院｜横浜市磯子区の整骨院・鍼灸院', url: 'https://sugita-sakuraclinic.com/' },
+    top:      { title: '杉田さくら柔整治療院｜横浜市磯子区の整骨院', url: 'https://sugita-sakuraclinic.com/' },
     about:    { title: '当院について', url: 'https://sugita-sakuraclinic.com/about/' },
     services: { title: '施術メニュー', url: 'https://sugita-sakuraclinic.com/services/' },
     accident: { title: '交通事故治療', url: 'https://sugita-sakuraclinic.com/accident/' },
@@ -300,7 +300,7 @@ function updateAll() {
   Object.keys(SITE.pages).forEach(key => {
     const div = document.createElement('div');
     div.className = 'citation-item';
-    div.innerHTML = `<div class="page-label">${SITE.pages[key].title.replace('杉田さくら柔整治療院｜横浜市磯子区の整骨院・鍼灸院', 'トップページ')}</div><div class="citation-text">${buildCitation(key, allFormat, date)}</div>`;
+    div.innerHTML = `<div class="page-label">${SITE.pages[key].title.replace('杉田さくら柔整治療院｜横浜市磯子区の整骨院', 'トップページ')}</div><div class="citation-text">${buildCitation(key, allFormat, date)}</div>`;
     container.appendChild(div);
   });
 }

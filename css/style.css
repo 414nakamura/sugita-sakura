@@ -3285,3 +3285,4 @@ ul, ol {
 
 /* 中間幅（小さめのPC・横向きタブレット）でのフッターの横はみ出し防止 */
 @media (min-width: 769px) and (max-width: 1199px) { .footer__top { grid-template-columns: 1fr; gap: 24px; } .footer__nav { justify-content: space-between; } }
+@media (max-width: 768px) { .service-card:last-child:nth-child(odd) { grid-column: 1 / -1; } }

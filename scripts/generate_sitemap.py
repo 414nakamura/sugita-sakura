@@ -26,7 +26,6 @@ PRIORITY = {
 
 TREATMENT_PATHS = {
     "/trauma-care/",
-    "/acupuncture/",
     "/pelvic-correction/",
     "/sports-injury/",
     "/rehabilitation/",
@@ -118,8 +117,7 @@ def sort_key(url: str) -> tuple[int, str]:
         "/services/",
         "/clinic-guide/",
         "/trauma-care/",
-        "/acupuncture/",
-        "/pelvic-correction/",
+            "/pelvic-correction/",
         "/sports-injury/",
         "/rehabilitation/",
         "/manual-therapy/",
