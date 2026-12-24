@@ -2953,3 +2953,5 @@ ul, ol {
   .fv-menu a { flex-direction: column; gap: 5px; min-height: 64px; font-size: clamp(10px, 2.9vw, 14px); padding: 4px 2px; text-align: center; line-height: 1.35; }
 }
 @media (max-width: 374px) { .hero-cta-tel { font-size: 14px; padding-left: 10px; padding-right: 10px; } }
+/* スマホ：見出しの黒字・赤字をそれぞれ1行に収める（画面幅に合わせて縮小） */
+@media (max-width: 767px) { .fv-title { font-size: min(1.35rem, calc((100vw - 48px) / 18.4)) !important; white-space: nowrap; } }
