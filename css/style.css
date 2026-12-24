@@ -3242,3 +3242,47 @@ ul, ol {
   main .method-page__hero-actions .btn--outline { background: #fff; border-color: #fff; color: #c93d66; }
   .finder-card__title, .service-card__title { text-wrap: balance; }
 }
+
+/* ===== 料金 ===== */
+.price { max-width: 860px; }
+.price > h2 { margin: 44px 0 10px; padding-bottom: 8px; border-bottom: 2px solid #f3bccb; font-size: 1.4rem; scroll-margin-top: 100px; }
+.price h3 { margin: 0 0 8px; font-size: 1.05rem; color: #c93d66; }
+.price a:not(.btn):not(.price-nav a) { color: #c93d66; text-decoration: underline; }
+.price-lead { font-size: 1rem; line-height: 1.8; }
+.price-nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 16px 0 0; }
+.price-nav a { position: relative; display: flex; align-items: center; min-height: 44px; padding: 0 24px 0 12px; border: 1px solid #f3bccb; border-radius: 10px; background: #fff; box-shadow: 0 2px 6px rgba(200,70,105,.14); color: #4a3428; font-size: 14px; font-weight: 700; }
+.price-nav a::after { content: "\f078"; font-family: "Font Awesome 6 Free"; font-weight: 900; position: absolute; right: 10px; font-size: 10px; color: #e85b81; }
+.price-table { width: 100%; margin: 12px 0; border-collapse: separate; border-spacing: 0; overflow: hidden; border: 1px solid #f3cdd8; border-radius: 12px; background: #fff; }
+.price-table th, .price-table td { padding: 13px 10px; text-align: center; border-top: 1px solid #f7dfe6; font-variant-numeric: tabular-nums; }
+.price-table thead th { border-top: 0; background: #e85b81; color: #fff; font-size: 14px; }
+.price-table tbody th { background: #fdf5f7; text-align: left; font-size: 14px; line-height: 1.4; }
+.price-table tbody th small, .price-list small { display: block; color: #7a6b70; font-size: 12px; font-weight: 400; }
+.price-table td { font-size: 18px; font-weight: 700; color: #3a2d32; white-space: nowrap; }
+.price-table td small, .price-list b small { display: inline; margin-left: 1px; font-size: .68em; font-weight: 500; color: inherit; }
+.price-notes { margin: 10px 0 0; padding-left: 1.2em; list-style: disc; font-size: 14px; line-height: 1.8; }
+.price-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 14px; }
+.price-list { margin: 0; padding: 0 14px; list-style: none; border: 1px solid #f3cdd8; border-radius: 12px; background: #fff; }
+.price-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 0; font-size: 15px; }
+.price-list li + li { border-top: 1px solid #f7dfe6; }
+.price-list b { font-size: 18px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.price-foot { margin-top: 12px; font-size: 13px; color: #6b5a60; }
+.price-todo { display: inline-block; padding: 1px 8px; border-radius: 5px; background: #ffe58a; color: #5b4300; font-size: 12px; font-weight: 700; }
+@media (max-width: 768px) {
+  main .price > h2 { margin: 24px 0 6px; padding-bottom: 5px; font-size: 1.1rem; scroll-margin-top: 84px; }
+  main .price-lead { font-size: .88rem; line-height: 1.65; }
+  main .price-nav { grid-template-columns: 1fr 1fr; }
+  main .price-nav a { min-height: 40px; font-size: 13px; }
+  main .price-table { margin: 8px 0; }
+  main .price-table th, main .price-table td { padding: 9px 5px; }
+  main .price-table thead th { font-size: 12px; }
+  main .price-table tbody th { padding-left: 9px; font-size: 12px; }
+  main .price-table tbody th small { font-size: 10.5px; }
+  main .price-table td { font-size: 15px; }
+  main .price-cols { grid-template-columns: 1fr; gap: 14px; margin-top: 8px; }
+  main .price-list li { padding: 8px 0; font-size: 13.5px; }
+  main .price-list b { font-size: 16px; }
+  main .price-notes { font-size: 12.5px; line-height: 1.65; }
+}
+
+/* 中間幅（小さめのPC・横向きタブレット）でのフッターの横はみ出し防止 */
+@media (min-width: 769px) and (max-width: 1199px) { .footer__top { grid-template-columns: 1fr; gap: 24px; } .footer__nav { justify-content: space-between; } }
