@@ -30,7 +30,9 @@ NOTE_RSS_URL = "https://note.com/sugita_sakura_nt/rss"
 SITE_URL = "https://sugita-sakuraclinic.com"
 SITE_NAME = "杉田さくら柔整治療院"
 COLUMN_TITLE = "院長のコラム"
-MAX_POSTS = 12
+MAX_POSTS = 60  # 一覧に残す記事数（RSSから外れた古い記事も、保存済みデータから残す）
+SUMMARIES_FILE = "column-summaries.json"  # 記事ごとの要点（data/ 内）
+SUMMARIES: dict[str, dict] = {}
 
 
 @dataclass
@@ -90,7 +92,7 @@ def parse_posts(xml_bytes: bytes) -> list[NotePost]:
     items = root.findall("./channel/item")
     posts: list[NotePost] = []
 
-    for item in items[:MAX_POSTS]:
+    for item in items:
         title = text_or_empty(item, "title")
         url = text_or_empty(item, "link")
         pub_date = text_or_empty(item, "pubDate")
@@ -132,6 +134,7 @@ def page_shell(
     canonical: str,
     robots: str = "index, follow",
     json_ld: dict | None = None,
+    og_image: str = "",
 ) -> str:
     escaped_title = html.escape(title)
     escaped_description = html.escape(description)
@@ -165,6 +168,8 @@ def page_shell(
   <meta property="og:title" content="{escaped_title}">
   <meta property="og:description" content="{escaped_description}">
   <meta property="og:url" content="{escaped_canonical}">
+  <meta property="og:image" content="{html.escape(og_image or SITE_URL + "/images/ogp.jpg")}">
+  <meta name="twitter:card" content="summary_large_image">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-PHF5R7GY8F"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-PHF5R7GY8F');</script>
   <script type="text/javascript">
@@ -175,9 +180,10 @@ def page_shell(
     }})(window, document, "clarity", "script", "w8rn6ibpei");
   </script>
   <style>
-    .note-column-hero {{ margin-top: var(--header-height); padding: 4rem 1rem 2.5rem; background: linear-gradient(135deg, #fff6f8, #fff); text-align: center; }}
+    .note-column-hero {{ margin-top: var(--header-height); padding: 2.4rem 1rem 1.8rem; background: linear-gradient(135deg, #fff6f8, #fff); text-align: center; }}
     .note-column-hero h1 {{ margin: 0 0 .75rem; color: #3a2d32; font-size: clamp(1.8rem, 4vw, 2.7rem); }}
     .note-column-hero p {{ margin: 0 auto; max-width: 760px; color: #7a6b70; }}
+    .note-column-hero + .section {{ padding-top: 2.2rem; }}
     .note-column-list {{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; }}
     .note-column-card {{ background: #fff; border: 1px solid #f0e0e3; border-radius: .75rem; overflow: hidden; box-shadow: 0 8px 24px rgba(30, 15, 20, .07); display: flex; flex-direction: column; }}
     .note-column-card img {{ width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #fff4f7; }}
@@ -195,7 +201,9 @@ def page_shell(
     .note-summary__links a {{ display: block; padding: .85rem 1rem; border: 1px solid #f0dfe5; border-radius: .5rem; color: #3a2d32; font-weight: 700; background: #fff; }}
     .note-summary__links a:hover {{ color: #e85b81; border-color: #e85b81; }}
     .note-summary h2 {{ margin: 1.8rem 0 .8rem; color: #3a2d32; font-size: 1.35rem; }}
-    .note-summary ul {{ padding-left: 1.2rem; color: #6f6267; line-height: 1.9; }}
+    .note-summary__caution {{ margin: 1.2rem 0 0; padding: .9rem 1.1rem; border-radius: .5rem; background: #fff6f0; color: #5d4a42; line-height: 1.8; }}
+    .note-summary__author a {{ color: #b83b5e; text-decoration: underline; }}
+    .note-summary ul {{ padding-left: 1.4rem; list-style: disc; color: #6f6267; line-height: 1.9; }}
     @media (max-width: 900px) {{ .note-column-list {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }} }}
     @media (max-width: 640px) {{ .note-column-list, .note-summary__links {{ grid-template-columns: 1fr; }} }}
   </style>
@@ -252,6 +260,71 @@ def related_links(post: NotePost) -> list[tuple[str, str]]:
     return links[:4]
 
 
+def summary_of(post: NotePost) -> dict:
+    return SUMMARIES.get(post.slug, {})
+
+
+def lead_of(post: NotePost) -> str:
+    """カードと検索結果に出す短い説明。要点がない記事は、題名の繰り返しを避けた文にする。"""
+    lead = summary_of(post).get("lead")
+    if lead:
+        return lead
+    if post.excerpt.startswith(post.title):
+        topic = re.sub(r"【[^】]*】", "", post.title).strip()
+        return f"{topic[:60]}。院長の谷内直人が、整骨院の現場の視点で解説します。"
+    return post.excerpt
+
+
+def plain(fragment: str) -> str:
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", fragment))).strip()
+
+
+def extract_summary(page: str) -> dict:
+    """noteの記事ページから【結論】と「まとめ」の箇条書きを抜き出す。見つからなければ空。"""
+    answers = []
+    for block in re.findall(r"<p[^>]*>(.*?)</p>", page, re.S):
+        text = plain(block)
+        if text.startswith("【結論】") and len(text) > 20:
+            answers.append(text.replace("【結論】", "", 1).strip())
+    match = re.search(r"<h2[^>]*>(?:(?!</h2>).)*まとめ(?:(?!</h2>).)*</h2>(.*?)(?:<h2|$)", page, re.S)
+    points = []
+    if match:
+        ul = re.search(r"<ul[^>]*>(.*?)</ul>", match.group(1), re.S)
+        if ul:
+            points = [plain(li) for li in re.findall(r"<li[^>]*>(.*?)</li>", ul.group(1), re.S)]
+    if not answers or not points:
+        return {}
+    first = answers[0]
+    lead = first if len(first) <= 110 else first[:109].rsplit("。", 1)[0] + "。" if "。" in first[:109] else first[:109] + "…"
+    return {"lead": lead, "answer": first, "points": points[:5], "qa": [], "caution": "", "auto": True, "updated": datetime.now(timezone.utc).date().isoformat()}
+
+
+def load_summaries(root: Path) -> None:
+    path = root / "data" / SUMMARIES_FILE
+    if path.exists():
+        SUMMARIES.update(json.loads(path.read_text(encoding="utf-8")))
+
+
+def add_missing_summaries(root: Path, posts: list[NotePost]) -> None:
+    """新しい記事の要点を自動で作る。失敗しても一覧の更新は続ける。"""
+    added = False
+    for post in posts:
+        if post.slug in SUMMARIES:
+            continue
+        try:
+            found = extract_summary(fetch_rss(post.url).decode("utf-8", "ignore"))
+        except Exception as exc:
+            print(f"Summary skipped for {post.slug}: {exc}", file=sys.stderr)
+            continue
+        if found:
+            SUMMARIES[post.slug] = found
+            added = True
+    if added:
+        (root / "data" / SUMMARIES_FILE).write_text(
+            json.dumps(SUMMARIES, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
+
+
 def summary_points(post: NotePost) -> list[str]:
     title = post.title
     points = ["記事テーマの要点と、来院前に確認したい判断材料"]
@@ -267,15 +340,15 @@ def summary_points(post: NotePost) -> list[str]:
 
 
 def column_json_ld(post: NotePost) -> dict:
-    return {
+    data = {
         "@context": "https://schema.org",
         "@graph": [
             {
                 "@type": "BlogPosting",
                 "headline": post.title,
-                "description": post.excerpt,
+                "description": lead_of(post),
                 "datePublished": post.published_iso,
-                "dateModified": post.published_iso,
+                "dateModified": max(post.published_iso, summary_of(post).get("updated", "")),
                 "image": post.thumbnail or f"{SITE_URL}/images/logo.png",
                 "url": f"{SITE_URL}/column/{post.slug}/",
                 "mainEntityOfPage": {
@@ -285,8 +358,10 @@ def column_json_ld(post: NotePost) -> dict:
                 "inLanguage": "ja",
                 "author": {
                     "@type": "Person",
+                    "@id": f"{SITE_URL}/about/#person",
                     "name": "谷内 直人",
-                    "jobTitle": "院長・柔道整復師"
+                    "jobTitle": "院長・柔道整復師",
+                    "url": f"{SITE_URL}/about/"
                 },
                 "publisher": {
                     "@type": "Organization",
@@ -308,6 +383,15 @@ def column_json_ld(post: NotePost) -> dict:
             }
         ]
     }
+    qa = summary_of(post).get("qa") or []
+    if qa:
+        data["@graph"].append({
+            "@type": "FAQPage",
+            "mainEntity": [
+                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa
+            ],
+        })
+    return data
 
 
 def render_index(posts: Iterable[NotePost]) -> str:
@@ -325,8 +409,8 @@ def render_index(posts: Iterable[NotePost]) -> str:
             <div class="note-column-card__body">
               <time datetime="{html.escape(post.published_iso)}">{html.escape(post.published)}</time>
               <h2>{html.escape(post.title)}</h2>
-              <p>{html.escape(post.excerpt)}</p>
-              <a href="/column/{html.escape(post.slug)}/">要約を読む</a>
+              <p>{html.escape(lead_of(post))}</p>
+              <a href="/column/{html.escape(post.slug)}/">要点を読む</a>
             </div>
           </article>"""
         )
@@ -335,7 +419,7 @@ def render_index(posts: Iterable[NotePost]) -> str:
   <main>
     <section class="note-column-hero">
       <h1>{COLUMN_TITLE}</h1>
-      <p>院長がnoteで発信している健康コラムの新着一覧です。本文はnoteでお読みいただけます。</p>
+      <p>腰痛・膝の痛み・むちうちなどを、院長がわかりやすく解説します。ここでは記事の要点を、全文はnoteでお読みいただけます。</p>
     </section>
     <section class="section">
       <div class="container">
@@ -348,7 +432,7 @@ def render_index(posts: Iterable[NotePost]) -> str:
 {site_footer()}"""
     return page_shell(
         f"{COLUMN_TITLE}｜{SITE_NAME}",
-        "杉田さくら柔整治療院の院長がnoteで発信している健康コラムの新着一覧です。",
+        "腰痛・ぎっくり腰・膝の痛み・骨盤矯正・交通事故後のむちうちなどを、柔道整復師の院長・谷内直人がわかりやすく解説するコラム一覧です。記事ごとの要点と、よくある質問も読めます。横浜市磯子区杉田の杉田さくら柔整治療院。",
         body,
         f"{SITE_URL}/column/",
         json_ld={
@@ -377,7 +461,24 @@ def render_summary(post: NotePost) -> str:
         if post.thumbnail
         else ""
     )
-    points = "\n".join(f"          <li>{html.escape(point)}</li>" for point in summary_points(post))
+    info = summary_of(post)
+    points = "\n".join(
+        f"          <li>{html.escape(point)}</li>" for point in (info.get("points") or summary_points(post))
+    )
+    points_title = "この記事の要点" if info.get("points") else "この記事でわかること"
+    answer = html.escape(info.get("answer") or lead_of(post))
+    answer_title = "<strong>結論</strong><br>" if info.get("answer") else ""
+    caution = (
+        f'        <p class="note-summary__caution"><strong>受診の目安</strong><br>{html.escape(info["caution"])}</p>\n'
+        if info.get("caution")
+        else ""
+    )
+    qa = ""
+    if info.get("qa"):
+        rows = "".join(
+            f"<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>" for q, a in info["qa"]
+        )
+        qa = f'        <h2>よくある質問</h2>\n        <div class="method-faq">{rows}</div>\n'
     links = "\n".join(
         f'          <a href="{html.escape(href)}">{html.escape(label)}</a>' for label, href in related_links(post)
     )
@@ -393,17 +494,17 @@ def render_summary(post: NotePost) -> str:
         <time class="note-summary__date" datetime="{html.escape(post.published_iso)}">{html.escape(post.published)}</time>
         <h1>{html.escape(post.title)}</h1>
         <div class="note-summary__box">
-          <p>{html.escape(post.excerpt)}</p>
+          <p>{answer_title}{answer}</p>
         </div>
-        <h2>この記事でわかること</h2>
+        <h2>{points_title}</h2>
         <ul>
 {points}
         </ul>
-        <h2>関連する症状・治療ページ</h2>
+{caution}{qa}        <h2>関連する症状・治療ページ</h2>
         <div class="note-summary__links">
 {links}
         </div>
-        <p>この記事の本文はnoteで公開しています。HPでは要点と関連ページを整理し、詳しい本文はnoteで継続的に更新しています。</p>
+        <p class="note-summary__author">記事を書いた人：<a href="/about/">院長 谷内直人（柔道整復師）</a><br>くわしい説明や図、参考にした資料は、noteの全文でご覧いただけます。</p>
         <p><a class="btn btn--primary" href="{html.escape(post.url)}" target="_blank" rel="noopener noreferrer">noteで全文を読む</a></p>
       </div>
     </section>
@@ -411,10 +512,11 @@ def render_summary(post: NotePost) -> str:
 {site_footer()}"""
     return page_shell(
         f"{post.title}｜{SITE_NAME}",
-        post.excerpt,
+        lead_of(post),
         body,
         f"{SITE_URL}/column/{post.slug}/",
         json_ld=column_json_ld(post),
+        og_image=post.thumbnail,
     )
 
 
@@ -444,6 +546,14 @@ def load_cached_posts(root: Path) -> list[NotePost]:
     return [NotePost(**post) for post in raw_posts]
 
 
+def merge_with_cached(root: Path, posts: list[NotePost]) -> list[NotePost]:
+    """RSSに出なくなった古い記事も一覧に残す。"""
+    known = {post.slug for post in posts}
+    merged = posts + [post for post in load_cached_posts(root) if post.slug not in known]
+    merged.sort(key=lambda post: post.published_iso, reverse=True)
+    return merged[:MAX_POSTS]
+
+
 def update_sitemap(root: Path) -> None:
     generate_sitemap(root)
 
@@ -455,6 +565,9 @@ def main() -> int:
     except Exception as exc:
         print(f"RSS fetch failed, using cached posts: {exc}", file=sys.stderr)
         posts = load_cached_posts(root)
+    posts = merge_with_cached(root, posts)
+    load_summaries(root)
+    add_missing_summaries(root, posts)
     if not posts:
         print("No note posts found.", file=sys.stderr)
         return 1
