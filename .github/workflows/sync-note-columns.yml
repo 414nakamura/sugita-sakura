@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   sync-note-columns:
@@ -28,3 +29,9 @@ jobs:
         with:
           commit_message: "Update note column pages"
           file_pattern: "column data sitemap.xml"
+
+      # GitHubは60日間更新がないと定期実行を止めるため、実行のたびに有効化し直す
+      - name: Keep schedule enabled
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/sync-note-columns.yml/enable"

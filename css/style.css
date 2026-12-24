@@ -3362,3 +3362,21 @@ ul, ol {
   .line-banner__text span { font-size: .68rem; }
   .line-banner__btn { padding: 7px 8px; font-size: .7rem; }
 }
+
+/* ===== 症状ページの早見欄・TOPのよくある質問 ===== */
+.quick-info { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; margin: 0 0 2rem; padding: 8px 20px; border: 1px solid var(--color-border-light); border-radius: var(--radius-sm); background: #fff; }
+.quick-info > div { display: flex; gap: 12px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--color-border-light); }
+.quick-info > div:nth-last-child(-n+2) { border-bottom: 0; }
+.quick-info dt { flex: none; padding: 1px 8px; border-radius: 4px; background: #fdeef2; color: #b83b5e; font-size: .8rem; font-weight: 700; }
+.quick-info dd { margin: 0; min-width: 0; font-size: .92rem; line-height: 1.6; }
+.quick-info dd a { color: #b83b5e; text-decoration: underline; }
+.quick-info dd small { display: block; color: var(--color-text-light); font-size: .78rem; }
+.top-faq__list { max-width: 860px; margin: 0 auto; }
+@media (max-width: 767px) {
+  .quick-info { grid-template-columns: 1fr; margin-bottom: 1.2rem; padding: 4px 12px; }
+  .quick-info > div { gap: 9px; padding: 6px 0; }
+  .quick-info > div:nth-last-child(2) { border-bottom: 1px solid var(--color-border-light); }
+  .quick-info dt { font-size: .72rem; }
+  .quick-info dd { font-size: .82rem; line-height: 1.5; }
+  .quick-info dd small { font-size: .7rem; }
+}
