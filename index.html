@@ -544,10 +544,21 @@
     }
     // [red]...[ /red] タグをテキストに変換（TOPバー用：タグ除去して1行化）
     function stripMarkup(s){return s.replace(/\[red\]([\s\S]*?)\[\/red\]/g,'$1').replace(/\n/g,' ');}
+    // 本文のある行だけを、日付の新しい順に並べる（同じ日付は下の行＝後から書いたものが上）
+    function sortNotices(rows){
+      var last=0;
+      return rows.map(function(r,i){
+        var m=(r[0]||'').match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);
+        if(m) last=m[1]*10000+m[2]*100+m[3]*1; // 日付が空の行は直前の行の日付とみなす
+        return {r:r,i:i,d:last};
+      }).filter(function(x){return (x.r[1]||'').trim();})
+        .sort(function(a,b){return b.d-a.d||b.i-a.i;})
+        .map(function(x){return x.r;});
+    }
     fetch(SHEET_CSV)
       .then(r => r.text())
       .then(csv => {
-        var rows = parseCSV(csv).slice(1);
+        var rows = sortNotices(parseCSV(csv).slice(1));
         if (!rows.length) return;
         var bar = document.getElementById('notice-bar');
         var list = document.getElementById('notice-list');
