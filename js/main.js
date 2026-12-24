@@ -22,6 +22,14 @@ document.addEventListener('click', (e) => {
   }
 });
 
+// LINEボタンのタップ計測（GA4: line_click）
+document.addEventListener('click', (e) => {
+  const link = e.target.closest && e.target.closest('.line-float, .line-banner, .fixed-cta__btn--line');
+  if (link && typeof window.gtag === 'function') {
+    window.gtag('event', 'line_click', { event_category: 'contact', event_label: link.classList[0] });
+  }
+});
+
 document.addEventListener('DOMContentLoaded', () => {
   'use strict';
 

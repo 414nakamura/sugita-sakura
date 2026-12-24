@@ -3326,3 +3326,30 @@ ul, ol {
   .fv-menu { max-width: none; padding-left: calc((100vw - 1400px) / 2 + 12px); padding-right: calc((100vw - 1400px) / 2 + 12px); }
 }
 @media (max-width: 374px) { #about .director__message .btn { font-size: 12px; padding: 9px 10px; gap: 5px; white-space: nowrap; } }
+
+/* ===== LINE公式アカウント（追従ボタン・バナー） ===== */
+.line-float { position: fixed; right: 24px; bottom: 28px; z-index: 900; display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 20px; border-radius: 26px; background: #06c755; color: #fff; font-size: 16px; font-weight: 700; text-decoration: none; box-shadow: 0 4px 14px rgba(0, 0, 0, .2); }
+.line-float i { font-size: 21px; }
+.line-float:hover, .line-float:focus-visible { background: #05b34c; color: #fff; }
+.line-banner { display: flex; align-items: center; gap: 18px; max-width: 900px; margin: 16px auto 0; padding: 18px 24px; border-radius: var(--radius-sm); background: #06c755; color: #fff; text-decoration: none; box-shadow: var(--shadow-md); }
+.line-banner__icon { font-size: 36px; line-height: 1; }
+.line-banner__text { flex: 1; min-width: 0; line-height: 1.5; }
+.line-banner__text strong { display: block; font-size: 1.2rem; }
+.line-banner__text span { font-size: .9rem; }
+.line-banner__btn { flex: none; padding: 9px 18px; border-radius: 22px; background: #fff; color: #047a35; font-size: .95rem; font-weight: 700; white-space: nowrap; }
+.line-banner__btn i { font-size: .75em; }
+@media (max-width: 767px) {
+  .line-float { display: none; }
+  .line-float--sp { display: inline-flex; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom)); min-height: 46px; padding: 0 16px; font-size: 14px; }
+  .fixed-cta { grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.15fr) minmax(0, 1.35fr); gap: 5px; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); }
+  .fixed-cta__btn { flex-direction: column; font-size: 13px; }
+  .fixed-cta__item { padding: 8px 1px; font-size: clamp(9.5px, 2.9vw, 11px); white-space: nowrap; }
+  .fixed-cta__btn--line { background: #06c755; }
+  .line-banner { gap: 10px; margin-top: 10px; padding: 11px 13px; }
+  .line-banner__icon { font-size: 26px; }
+  .line-banner__text { line-height: 1.35; }
+  .line-banner__text strong { font-size: .92rem; }
+  .line-banner__text span { font-size: .75rem; }
+  .line-banner__btn { padding: 8px 11px; font-size: .78rem; }
+}
+@media print { .line-float { display: none !important; } }
