@@ -2985,9 +2985,10 @@ ul, ol {
 .features a.features__item .features__title::after { margin-left: 8px; font-size: .75em; }
 .fv-menu a:focus-visible, .features a.features__item:focus-visible { outline: 3px solid #4a3428; outline-offset: 2px; }
 @media (max-width: 767px) {
-  .fv-menu { gap: 6px; padding: 8px; }
-  .fv-menu a { min-height: 74px; padding: 7px 1px 19px; font-size: clamp(9.5px, 2.65vw, 14px); letter-spacing: -.02em; }
-  .fv-menu a::after { right: auto; top: auto; left: 50%; bottom: 6px; transform: translateX(-50%); font-size: 9px; }
+  .fv-menu { grid-template-columns: 1fr 1fr; gap: 7px; padding: 8px; }
+  .fv-menu a { flex-direction: row; justify-content: flex-start; gap: 8px; min-height: 44px; padding: 0 24px 0 12px; font-size: clamp(12px, 3.6vw, 15px); text-align: left; white-space: nowrap; }
+  .fv-menu i { width: 1.3em; text-align: center; font-size: 1.3em; }
+  .fv-menu a::after { right: 10px; font-size: 11px; }
   .features { padding: 10px 0; }
   .features .container { padding-left: 8px; padding-right: 8px; }
   .features .features__grid { gap: 8px !important; }
