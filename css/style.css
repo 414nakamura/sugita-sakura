@@ -3309,3 +3309,19 @@ ul, ol {
   main .section .device--product img { object-fit: contain !important; }
   main .device figcaption { padding: 9px 12px; font-size: 13px; }
 }
+/* ===== TOPメイン画像：幅の広いPCで左右の余白をなくす =====
+   写真は右端まで、左側は写真のぼかしと同じ色で端まで続ける（看板・院名は切らない） */
+@media (min-width: 1401px) {
+  .fv { --fv-h: min(calc(598px + (100vw - 1400px) * .12), 690px); max-width: none; background: #fffaf8; }
+  .fv::after { display: none; }
+  .fv__photo { position: relative; width: min(100%, calc(var(--fv-h) * 1715 / 730)); height: var(--fv-h); margin-left: auto; }
+  .fv__photo img { width: 100%; height: 100%; aspect-ratio: auto; }
+  .fv__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #fffaf8 0%, rgba(255,250,248,.96) 14%, rgba(255,250,248,.8) 26%, rgba(255,250,248,.4) 38%, rgba(255,250,248,0) 48%); }
+  .fv__copy { left: calc((100vw - 1400px) / 2 + 56px); }
+  .fv__catch { font-size: 36px; }
+  .fv__points { gap: 12px; margin: 23px 0; }
+  .fv__points li { width: 132px; height: 132px; box-shadow: 0 4px 17px rgba(74,52,40,.14); font-size: 14.5px; }
+  .fv__points i { font-size: 32px; margin-bottom: 7px; }
+  .fv__lead { font-size: 19.5px; }
+  .fv-menu { max-width: none; padding-left: calc((100vw - 1400px) / 2 + 12px); padding-right: calc((100vw - 1400px) / 2 + 12px); }
+}
