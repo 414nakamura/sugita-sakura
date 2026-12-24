@@ -3325,3 +3325,4 @@ ul, ol {
   .fv__lead { font-size: 19.5px; }
   .fv-menu { max-width: none; padding-left: calc((100vw - 1400px) / 2 + 12px); padding-right: calc((100vw - 1400px) / 2 + 12px); }
 }
+@media (max-width: 374px) { #about .director__message .btn { font-size: 12px; padding: 9px 10px; gap: 5px; white-space: nowrap; } }
