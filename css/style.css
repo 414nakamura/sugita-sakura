@@ -2971,3 +2971,28 @@ ul, ol {
   .features .features__icon { flex: none; width: 34px !important; height: 34px !important; margin: 0; font-size: 15px !important; border-radius: 8px; }
   .features .features__title { margin: 0; font-size: clamp(12px, 3.6vw, 15px) !important; line-height: 1.35; white-space: nowrap; }
 }
+
+/* 押せることが伝わる見た目（矢印・枠・影・押したときの反応） */
+.fv-menu { gap: 12px; padding: 12px; box-sizing: border-box; }
+.fv-menu a, .fv-menu a + a { border: 1px solid #f3bccb; }
+.fv-menu a { position: relative; min-height: 56px; padding: 0 30px 0 12px; background: #fff; border-radius: 10px; box-shadow: 0 2px 6px rgba(200,70,105,.16); transition: transform .15s, box-shadow .15s, background .15s; }
+.fv-menu a::after, .features a.features__item .features__title::after { content: "\f054"; font-family: "Font Awesome 6 Free"; font-weight: 900; }
+.fv-menu a::after { position: absolute; right: 13px; top: 50%; transform: translateY(-50%); font-size: 12px; color: #e85b81; }
+.fv-menu a:hover { background: #fff5f8; transform: translateY(-2px); box-shadow: 0 5px 12px rgba(200,70,105,.24); }
+.fv-menu a:active { transform: translateY(1px); box-shadow: 0 1px 2px rgba(200,70,105,.2); }
+.features a.features__item { color: #fff; text-decoration: none; border: 1px solid rgba(255,255,255,.45); border-radius: 12px; padding: 20px 14px; transition: background .15s; }
+.features a.features__item:hover, .features a.features__item:active { background: rgba(255,255,255,.16); }
+.features a.features__item .features__title::after { margin-left: 8px; font-size: .75em; }
+.fv-menu a:focus-visible, .features a.features__item:focus-visible { outline: 3px solid #4a3428; outline-offset: 2px; }
+@media (max-width: 767px) {
+  .fv-menu { gap: 6px; padding: 8px; }
+  .fv-menu a { min-height: 74px; padding: 7px 1px 19px; font-size: clamp(9.5px, 2.65vw, 14px); letter-spacing: -.02em; }
+  .fv-menu a::after { right: auto; top: auto; left: 50%; bottom: 6px; transform: translateX(-50%); font-size: 9px; }
+  .features { padding: 10px 0; }
+  .features .container { padding-left: 8px; padding-right: 8px; }
+  .features .features__grid { gap: 8px !important; }
+  .features a.features__item { position: relative; gap: 6px; padding: 7px 16px 7px 7px; border-radius: 10px; }
+  .features .features__icon { width: 30px !important; height: 30px !important; font-size: 14px !important; }
+  .features .features__title { font-size: clamp(11px, 3.35vw, 15px) !important; }
+  .features a.features__item .features__title::after { position: absolute; right: 7px; top: 50%; transform: translateY(-50%); margin: 0; font-size: 10px; }
+}
