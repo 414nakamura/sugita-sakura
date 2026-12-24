@@ -3393,3 +3393,20 @@ ul, ol {
   .price-table.ems-compare td, .price-table.ems-compare th { font-size: .78rem; padding-left: 7px !important; padding-right: 7px !important; }
   .ems-ng { grid-template-columns: 1fr; gap: 2px; padding: 10px 12px 10px 28px; font-size: .84rem; }
 }
+
+/* ===== LINEボタン（グローバルナビ・ハンバーガーメニュー） ===== */
+.header__line { display: none; align-items: center; gap: 7px; padding: 10px 16px; border-radius: var(--radius-full); background: #06c755; color: #fff; font-size: 14px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.header__line i { font-size: 16px; }
+.header__line:hover, .header__line:focus-visible, .mobile-menu__line:hover { background: #05b34c; color: #fff; }
+@media (min-width: 1180px) { .header__line { display: flex; } }
+/* 小さめのPCでは、院名とメニューが重ならないよう間隔を詰める */
+@media (min-width: 1180px) and (max-width: 1399px) {
+  .header .header__inner { gap: 12px; }
+  .header .header__nav-list { gap: 0; }
+  .header .header__nav-link { padding-left: 5px; padding-right: 5px; font-size: 12px; }
+  .header .header__actions { gap: 6px; }
+  .header .header__line { padding: 9px 11px; gap: 5px; font-size: 12.5px; }
+  .header .header__tel { padding: 9px 12px; gap: 6px; font-size: 13px; }
+}
+.mobile-menu__line { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 24px; padding: 18px; border-radius: var(--radius-lg); background: #06c755; color: #fff; font-size: 18px; font-weight: 700; text-decoration: none; }
+.mobile-menu__line + .mobile-menu__tel { margin-top: 10px; }

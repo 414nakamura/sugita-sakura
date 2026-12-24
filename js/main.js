@@ -24,7 +24,7 @@ document.addEventListener('click', (e) => {
 
 // LINEボタンのタップ計測（GA4: line_click）
 document.addEventListener('click', (e) => {
-  const link = e.target.closest && e.target.closest('.line-float, .line-banner, .fixed-cta__btn--line');
+  const link = e.target.closest && e.target.closest('.header__line, .mobile-menu__line, .line-float, .line-banner, .fixed-cta__btn--line');
   if (link && typeof window.gtag === 'function') {
     window.gtag('event', 'line_click', { event_category: 'contact', event_label: link.classList[0] });
   }
@@ -115,7 +115,7 @@ document.addEventListener('DOMContentLoaded', () => {
         .header__actions { flex:0 0 auto; gap:10px; }
       }
       @media (max-width:1179px) {
-        .header__nav, .header__tel { display:none !important; }
+        .header__nav, .header__tel, .header__line { display:none !important; }
         .header__burger { display:flex !important; }
       }
       .mobile-menu__accordion { border-bottom:1px solid var(--color-border-light); }
@@ -217,7 +217,7 @@ document.addEventListener('DOMContentLoaded', () => {
           const text = link.textContent.trim().replace(/\s+/g, '');
           return `<li><a href="${href}" class="mobile-menu__link">${text}</a></li>`;
         }).join(''),
-        '</ul><a href="tel:045-353-8852" class="mobile-menu__tel"><i class="fas fa-phone-alt"></i> 045-353-8852</a></nav>'
+        '</ul><a href="https://line.me/R/ti/p/@169kqcoh" target="_blank" rel="noopener noreferrer" class="mobile-menu__line"><i class="fas fa-comment"></i> 公式LINE</a><a href="tel:045-353-8852" class="mobile-menu__tel"><i class="fas fa-phone-alt"></i> 045-353-8852</a></nav>'
       ].join('');
       header.insertAdjacentElement('afterend', mobileMenu);
     }

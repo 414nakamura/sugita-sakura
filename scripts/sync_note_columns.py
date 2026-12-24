@@ -212,7 +212,7 @@ def site_header() -> str:
     <div class="header__inner">
       <a href="/" class="header__logo" aria-label="トップへ戻る"><img src="/images/logo.png" alt="杉田さくら柔整治療院ロゴ" class="header__logo-img" width="150" height="150"><span class="header__logo-text"><span class="header__logo-main">杉田さくら柔整治療院</span></span></a>
       <nav class="header__nav" id="nav" aria-label="メインナビゲーション"><ul class="header__nav-list"><li><a href="/" class="header__nav-link">TOP</a></li><li><a href="/about/" class="header__nav-link">当院について</a></li><li><a href="/services/" class="header__nav-link">施術メニュー</a></li><li><a href="/accident/" class="header__nav-link">交通事故治療</a></li><li><a href="/column/" class="header__nav-link active">院長のコラム</a></li><li><a href="/price/" class="header__nav-link">料金</a></li><li><a href="/hours/" class="header__nav-link">診療時間</a></li><li><a href="/access/" class="header__nav-link">アクセス</a></li><li><a href="/faq/" class="header__nav-link">よくある質問</a></li></ul></nav>
-      <div class="header__actions"><a href="tel:045-353-8852" class="header__tel" aria-label="電話でお問い合わせ"><i class="fas fa-phone-alt"></i><span>045-353-8852</span></a></div>
+      <div class="header__actions"><a href="https://line.me/R/ti/p/@169kqcoh" target="_blank" rel="noopener noreferrer" class="header__line" aria-label="LINE公式アカウントを開く"><i class="fas fa-comment"></i><span>公式LINE</span></a><a href="tel:045-353-8852" class="header__tel" aria-label="電話でお問い合わせ"><i class="fas fa-phone-alt"></i><span>045-353-8852</span></a></div>
     </div>
   </header>"""
 
