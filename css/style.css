@@ -3286,3 +3286,26 @@ ul, ol {
 /* 中間幅（小さめのPC・横向きタブレット）でのフッターの横はみ出し防止 */
 @media (min-width: 769px) and (max-width: 1199px) { .footer__top { grid-template-columns: 1fr; gap: 24px; } .footer__nav { justify-content: space-between; } }
 @media (max-width: 768px) { .service-card:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+/* ===== 導入機器 ===== */
+.gallery__item--device .gallery__caption { opacity: 1; transform: none; background: linear-gradient(to top, rgba(20,20,40,.82) 0%, rgba(20,20,40,.55) 60%, transparent 100%); font-weight: 700; }
+.gallery__item--device { aspect-ratio: 2 / 1; }
+.gallery__item--product { background: #fff; }
+.gallery__item--product img { object-fit: contain; padding: 10px 10px 46px; box-sizing: border-box; }
+.device-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.device { margin: 0; overflow: hidden; border: 1px solid #f3cdd8; border-radius: 12px; background: #fff; }
+.device img { display: block; width: 100%; height: 220px; object-fit: cover; }
+.device--product img { object-fit: contain; padding: 12px; box-sizing: border-box; }
+.device figcaption { padding: 12px 14px; border-top: 1px solid #f7dfe6; font-size: 14px; line-height: 1.7; }
+.device figcaption strong { display: block; line-height: 1.5; color: #3a2d32; }
+.device figcaption p { margin: 4px 0 0; }
+.device figcaption a { color: #c93d66; text-decoration: underline; }
+.price .device { max-width: 460px; margin: 12px 0; }
+@media (max-width: 768px) {
+  main .gallery__item--product { grid-column: span 1 !important; }
+  main .section .gallery__item--product img { object-fit: contain !important; max-height: none; padding: 4px 4px 34px; }
+  main .gallery__item--product .gallery__caption { font-size: 8.5px !important; background: rgba(20,20,40,.82); padding: 4px 4px !important; }
+  main .device-grid { grid-template-columns: 1fr; gap: 10px; }
+  main .section .device img { height: 150px; max-height: 150px; }
+  main .section .device--product img { object-fit: contain !important; }
+  main .device figcaption { padding: 9px 12px; font-size: 13px; }
+}
