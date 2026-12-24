@@ -2952,6 +2952,13 @@ ul, ol {
   .fv__lead { font-size: 14px; line-height: 1.55; }
   .fv-menu a { flex-direction: column; gap: 5px; min-height: 64px; font-size: clamp(10px, 2.9vw, 14px); padding: 4px 2px; text-align: center; line-height: 1.35; }
 }
-@media (max-width: 374px) { .hero-cta-tel { font-size: 14px; padding-left: 10px; padding-right: 10px; } }
+
 /* スマホ：見出しの黒字・赤字をそれぞれ1行に収める（画面幅に合わせて縮小） */
 @media (max-width: 767px) { .fv-title { font-size: min(1.35rem, calc((100vw - 48px) / 18.4)) !important; white-space: nowrap; } }
+/* スマホ：電話予約・施術メニューのボタンを横並びに */
+@media (max-width: 767px) {
+  #hero .hero-cta-buttons { display: grid; grid-template-columns: 1.15fr 1fr; gap: 10px; padding: 0; max-width: 480px; margin-left: auto; margin-right: auto; }
+  #hero .hero-cta-buttons .btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; max-width: none; min-width: 0; min-height: 58px; margin: 0; padding: 8px 6px; font-size: clamp(12.5px, 3.9vw, 16px) !important; line-height: 1.35; white-space: nowrap; }
+  #hero .fv-btn, #hero .fv-btn__sub { display: block; text-align: center; }
+  #hero .fv-btn__sp { display: none; }
+}
