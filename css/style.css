@@ -3046,3 +3046,199 @@ ul, ol {
   #about .about__stat-label { font-size: 10.5px !important; }
 }
 @media (max-width: 374px) { #about .director-card { gap: 10px; } #about .director-card img { width: 88px !important; height: 88px !important; } #about .director-card > div p { white-space: nowrap; } #about .director-card > div p:last-child { font-size: 12px !important; } }
+
+/* =====================================================
+   スマホ共通：縦に長くなりすぎないコンパクト表示（全ページ）
+   ===================================================== */
+@media (max-width: 768px) {
+  .section { padding: 28px 0 !important; }
+  .section__header { margin-bottom: 14px !important; }
+  .section__title { margin-bottom: 8px !important; line-height: 1.4; }
+  .section__divider { margin-top: 6px; margin-bottom: 8px; }
+  .section__subtitle { line-height: 1.6; }
+
+  /* ページ上部の画像 */
+  .page-hero, main > section:first-child[style*="height:"], main > .page-hero[style] { height: auto !important; min-height: 0 !important; padding: 26px 0 !important; }
+  .page-hero h1, main > section:first-child[style*="height:"] h1 { font-size: 1.2rem !important; line-height: 1.45; }
+  .symptom-hero, .method-page__hero { min-height: 0 !important; height: auto !important; padding: 24px 0 !important; }
+  .symptom-hero h1, .method-page__title { font-size: 1.3rem !important; line-height: 1.4; margin-bottom: 6px !important; }
+  .symptom-hero p, .method-page__lead { font-size: .85rem !important; line-height: 1.65; }
+  .method-page__hero-actions { flex-direction: row !important; flex-wrap: nowrap; gap: 8px; margin-top: 12px; }
+  .method-page__hero-actions .btn { flex: 1; width: auto; min-width: 0; padding: 10px 6px !important; font-size: 12.5px !important; white-space: nowrap; }
+
+  /* 症状カード：2列のボタン */
+  main .finder-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
+  .finder-card { position: relative; flex-direction: row; align-items: center; gap: 8px; min-height: 52px; padding: 7px 22px 7px 8px; border: 1px solid #f3bccb; border-radius: 10px; box-shadow: 0 2px 6px rgba(200,70,105,.14); }
+  .finder-card__icon { flex: none; width: 30px; height: 30px; margin: 0; font-size: 14px; }
+  .finder-card__title { margin: 0; font-size: clamp(11px, 3vw, 15px); line-height: 1.35; }
+  .finder-card__text, .finder-card__more { display: none; }
+  .finder-card::after { content: "\f054"; font-family: "Font Awesome 6 Free"; font-weight: 900; position: absolute; right: 9px; top: 50%; transform: translateY(-50%); font-size: 10px; color: #e85b81; }
+  .finder-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+  /* 施術カード：小さい写真＋名前の2列ボタン */
+  main .services__grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
+  .service-card { display: flex; align-items: center; min-height: 62px; border: 1px solid #f3bccb; border-radius: 10px; box-shadow: 0 2px 6px rgba(200,70,105,.14); }
+  .service-card__image { flex: none; align-self: stretch; width: 60px; aspect-ratio: auto; }
+  .service-card__image img { position: absolute; inset: 0; }
+  .service-card__body { flex: 1; min-width: 0; padding: 6px 20px 6px 9px; }
+  .service-card__title { margin: 0; font-size: clamp(11px, 3vw, 15px) !important; line-height: 1.35; }
+  .service-card__text, .service-card__tag, .service-card__body br { display: none; }
+  .service-card__link { position: absolute; inset: 0; margin: 0; font-size: 0; }
+  .service-card__link::after { position: absolute; right: 9px; top: 50%; transform: translateY(-50%); font-size: 10px; }
+  .service-finder__group { padding-top: 18px !important; margin-top: 0 !important; }
+  .service-finder__intro { margin-bottom: 14px !important; }
+  .service-finder__title { font-size: 1.2rem !important; }
+  .service-finder__lead, .service-finder__heading p { font-size: .82rem; line-height: 1.6; }
+  .service-finder__heading { margin-bottom: 10px !important; }
+  .service-finder__heading h2 { font-size: 1.05rem; margin-bottom: 4px !important; }
+
+  /* 設備写真：3列 */
+  main .gallery__grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; grid-auto-rows: 24vw; gap: 6px !important; }
+  main .gallery__item--wide { grid-column: span 2 !important; }
+  .gallery__item { border-radius: 8px; aspect-ratio: auto !important; }
+  .gallery__caption { padding: 10px 5px 4px !important; font-size: 9.5px !important; line-height: 1.25; }
+
+  /* 帯・よくあるご相談・お問い合わせ */
+  main > section[style*="linear-gradient"] { padding: 22px 0 !important; }
+  main > section[style*="linear-gradient"] h2 { font-size: 1.1rem !important; margin-bottom: 6px !important; }
+  main > section[style*="linear-gradient"] p { font-size: .82rem !important; margin-bottom: 8px !important; }
+  .top-faq__grid { gap: 8px !important; }
+  .top-faq__item { padding: 11px 14px !important; }
+  .top-faq__item h3 { font-size: .92rem; margin-bottom: 3px; }
+  .top-faq__item p { font-size: .8rem; line-height: 1.6; }
+  .top-faq__links { margin-top: 12px !important; gap: 8px !important; }
+  .top-faq__links .btn { width: 100%; justify-content: center; text-align: center; padding: 10px 12px; font-size: 13px; }
+  .cta { padding: 24px 0 !important; }
+  .cta__content { gap: 12px !important; }
+  .cta__title { font-size: 1.1rem !important; margin-bottom: 4px !important; }
+  .cta__title br { display: none; }
+  .cta__subtitle { font-size: .82rem !important; }
+  .access__map iframe, .access-grid iframe { height: 200px !important; }
+  .access-grid { gap: 14px !important; }
+  .hours__notes p { font-size: .8rem; line-height: 1.55; margin-bottom: 4px; }
+
+  /* 流れ：番号と説明を横並び */
+  .flow__timeline { padding: 0 !important; }
+  .flow__step { flex-direction: row !important; align-items: flex-start; gap: 10px !important; margin-bottom: 8px !important; }
+  .flow__step-number { flex: none; width: 32px !important; height: 32px !important; font-size: .85rem !important; }
+  .flow__step-content { flex: 1; padding: 10px 12px !important; }
+  .flow__step-title { font-size: .92rem !important; margin-bottom: 2px !important; }
+  .flow__step-text { line-height: 1.6; }
+  .flow__timeline::before { display: none; }
+
+  /* 写真と文章 */
+  .two-col { gap: 12px !important; margin-bottom: 16px !important; }
+  .page-img, .page-img--tall { width: 100%; height: 170px !important; max-height: 170px !important; object-fit: cover; object-position: center 22%; }
+  main .three-col { gap: 8px !important; }
+  main .three-col:has(.card-img) { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .three-col .card-label { font-size: 11px; margin-top: 3px; line-height: 1.35; }
+  .three-col > div[style*="padding"] { padding: 12px !important; }
+  .three-col > div[style*="padding"] > div:first-child { font-size: 1.2rem !important; margin-bottom: 2px !important; }
+  .highlight-box { padding: 12px 14px; margin: 12px 0 !important; }
+
+  /* 症状ページ・施術ページの本文 */
+  .toc-box, .method-sidebar { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; padding: 12px 14px !important; margin: 0 0 14px !important; }
+  .toc-box__title, .method-sidebar h2 { grid-column: 1 / -1; margin: 0 0 2px !important; font-size: .9rem !important; }
+  .toc-box a, .method-sidebar a { padding: 7px 0 !important; font-size: 12.5px !important; line-height: 1.4; }
+  .article-section, .method-section { padding: 18px 0 !important; margin: 0 !important; }
+  .article-section h2, .method-section h2 { font-size: 1.12rem !important; margin: 0 0 8px !important; }
+  .article-section h3, .method-section h3 { font-size: .98rem !important; margin: 10px 0 3px !important; }
+  .article-section p, .article-section li, .article-section td, .article-section th, .method-section p, .method-section li, .method-section__lead { font-size: .87rem !important; line-height: 1.7 !important; }
+  .method-check, .method-info-card { padding: 11px 13px; }
+  .method-check-grid, .method-card-grid, .method-flow-list, .method-faq { gap: 8px; margin-top: 10px; }
+  .method-check strong, .method-info-card h3, .method-flow h3 { font-size: .92rem !important; margin: 0 0 2px !important; }
+  .method-flow { padding: 11px 13px 11px 48px !important; }
+  .method-flow::before { top: 11px !important; left: 11px !important; width: 26px; height: 26px; font-size: 13px; }
+  .method-faq details { padding: 11px 13px; font-size: .9rem; }
+  .faq__question { padding: 12px 14px !important; }
+
+  /* コラム一覧：サムネイルと題名を横並び */
+  .note-column-hero { padding-top: calc(var(--header-height) + 18px) !important; padding-bottom: 14px !important; }
+  .note-column-list { gap: 8px !important; }
+
+  /* フッター：2列 */
+  .footer { padding-top: 26px !important; }
+  .footer__top { gap: 16px !important; padding-bottom: 14px !important; }
+  .footer__logo { margin-bottom: 6px; }
+  .footer__nav { display: block !important; columns: 2; column-gap: 18px; }
+  .footer__nav-col { break-inside: avoid; margin-bottom: 14px; }
+  .footer__nav-title { margin-bottom: 4px !important; font-size: 13px !important; }
+  .footer__nav ul { gap: 0 !important; }
+  .footer__nav a { display: block; padding: 4px 0; font-size: 12px !important; line-height: 1.45; }
+  .footer__bottom { padding: 12px 0; }
+
+  /* 住所・駅・駐車場 */
+  #hero .hero-info-row { flex-direction: row !important; flex-wrap: wrap; justify-content: center; gap: 2px 14px !important; margin-top: 12px; font-size: 13px; }
+  #hero .hero-info-row span:nth-child(2) { order: 3; }
+
+  /* コラム一覧 */
+  main .note-column-list { grid-template-columns: minmax(0, 1fr); }
+  main .note-column-card { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: start; }
+  main .note-column-card img { width: 112px; height: 100%; min-height: 84px; aspect-ratio: auto; object-fit: cover; }
+  main .note-column-card__body { padding: 9px 11px; gap: 3px; }
+  main .note-column-card h2 { font-size: .85rem; line-height: 1.45; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  main .note-column-card p { display: none; }
+  main .note-column-card time, main .note-column-card a { font-size: .75rem; }
+
+  /* 症状ページ */
+  main .symptom-hero__title { font-size: 1.3rem; }
+  main .symptom-hero__title br { display: none; }
+  main .symptom-hero__lead { font-size: .85rem !important; margin-top: 4px; }
+  main .lead-box { padding: 11px 14px; margin-bottom: 12px; }
+  main .breadcrumb-mini { font-size: .75rem; margin-bottom: 10px; }
+  main .article-layout { gap: 0; }
+  main .article-section h2 { padding-bottom: 5px; }
+  main .article-section p { margin-bottom: 8px; }
+  main .info-table { margin: 8px 0; }
+  main .info-table th, main .info-table td { display: table-cell; width: auto; padding: 8px 10px; }
+  main .info-table th { width: 32%; border-bottom: 1px solid var(--color-border); }
+  main .check-grid { grid-template-columns: 1fr; gap: 0; margin: 8px 0; border: 1px solid var(--color-border); border-radius: 10px; background: #fff; }
+  main .check-card { padding: 8px 12px; border: 0; border-radius: 0; box-shadow: none; background: none; font-size: .85rem; line-height: 1.5; }
+  main .check-card + .check-card { border-top: 1px solid var(--color-border-light); }
+  main .note-alert { padding: 10px 13px; margin: 10px 0; font-size: .85rem; line-height: 1.6; }
+  main .condition-list, main .flow-list { gap: 7px; margin: 8px 0; }
+  main .condition-item { padding: 9px 12px; font-size: .87rem; line-height: 1.6; }
+  main .flow-item { padding: 9px 12px 9px 46px; font-size: .87rem; line-height: 1.6; }
+  main .flow-item::before { left: 10px; top: 10px; width: 26px; height: 26px; font-size: 13px; }
+  main .cta-inline { padding: 14px 16px; margin: 14px 0; }
+  main .related-links { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+  main .related-card { position: relative; padding: 10px 22px 10px 11px; border-color: #f3bccb; }
+  main .related-card strong { margin: 0; font-size: .85rem; line-height: 1.4; }
+  main .related-card span { display: none; }
+  main .related-card::after { content: "\f054"; font-family: "Font Awesome 6 Free"; font-weight: 900; position: absolute; right: 9px; top: 50%; transform: translateY(-50%); font-size: 10px; color: #e85b81; }
+  /* 院長紹介：資格カードはアイコンを左に */
+  main .three-col > div[style*="padding"] { display: grid; grid-template-columns: 34px 1fr; column-gap: 8px; text-align: left !important; }
+  main .three-col > div[style*="padding"] > div:first-child { grid-row: 1 / 4; }
+  main .three-col > div[style*="padding"] h3 { margin: 0 !important; font-size: .92rem !important; }
+  main .three-col > div[style*="padding"] p { font-size: .8rem !important; line-height: 1.55 !important; }
+  /* 交通事故ページなど */
+  main .section .section { padding: 18px 0 !important; margin: 0 !important; }
+  main .section .section .container { padding: 0 12px !important; }
+  main .check-list { margin: 6px 0 !important; }
+  main .check-list li { padding: 5px 0 !important; margin: 0 !important; font-size: .85rem; line-height: 1.5; }
+  main .two-col p, main .section p { margin-bottom: 8px; }
+  main .two-col h2, main .two-col h3 { font-size: 1.1rem !important; line-height: 1.45; margin-bottom: 6px !important; }
+  main .ortho-grid { gap: 10px !important; margin-bottom: 12px !important; }
+  main .ortho-grid > div { padding: 12px 14px !important; }
+  main .ortho-grid h3 { margin-bottom: 4px !important; font-size: .98rem !important; }
+  main > section[style*="#fff8f0"] { padding: 18px 0 !important; }
+  main > section[style*="#fff8f0"] h2 { font-size: 1.05rem !important; margin-bottom: 8px !important; }
+  main > section[style*="#fff8f0"] p { font-size: .85rem !important; margin: 8px 0 0 !important; line-height: 1.55; }
+  main .symptom-tags { gap: 6px !important; margin: 0 !important; }
+  main .symptom-tag { padding: 4px 11px !important; font-size: .8rem !important; }
+  main .features__grid:not(.features > .container > .features__grid) .features__item { padding: 4px; }
+  main .section--gray .features__icon { width: 38px !important; height: 38px !important; margin-bottom: 5px !important; font-size: 1rem !important; }
+  main .features__grid { gap: 10px !important; }
+  main .faq__category { margin-bottom: 14px !important; }
+  main .faq__category-title { padding: 7px 12px !important; margin-bottom: 7px !important; font-size: .92rem !important; }
+  main .faq__list { gap: 6px !important; }
+  main .faq__question { padding: 10px 12px !important; }
+  main .faq__item { margin-bottom: 0; }
+  main .section div[style*="repeat(3,1fr)"] { grid-template-columns: 1fr !important; gap: 7px !important; margin-bottom: 12px !important; }
+  main .section div[style*="repeat(3,1fr)"] > div { padding: 8px 12px !important; text-align: left !important; }
+  main .section div[style*="repeat(3,1fr)"] > div p { margin: 0 !important; line-height: 1.5; }
+  main .section img:not(.card-img):not([src*="gallery-"]) { max-height: 170px; object-fit: cover; }
+  main #column img, main .service-card__image img { max-height: none; object-fit: cover; }
+  main .method-page__hero-actions .btn--outline { background: #fff; border-color: #fff; color: #c93d66; }
+  .finder-card__title, .service-card__title { text-wrap: balance; }
+}
